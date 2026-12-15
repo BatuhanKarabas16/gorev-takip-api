@@ -109,7 +109,7 @@ Cevap (`201 Created`):
 }
 ```
 
-Tüm örnek istekler [`api-istekleri.http`](api-istekleri.http) dosyasında. IntelliJ IDEA veya VS Code (REST Client eklentisi) ile tek tıkla gönderilebilir.
+Tüm uç noktalar Swagger arayüzünden (<http://localhost:8080/swagger-ui.html>) tarayıcıda denenebilir.
 
 ## Proje yapısı
 
@@ -124,9 +124,6 @@ src/main/java/com/gorevtakip
 ├── exception/                   Hata yönetimi (404, 400)
 └── config/                      Swagger ayarı, örnek veri
 ```
-
-Ayrıntılı açıklama: [docs/ACIKLAMA.md](docs/ACIKLAMA.md)
-Git iş akışı ve görev dağılımı: [docs/GIT-REHBERI.md](docs/GIT-REHBERI.md)
 
 ## Ekip
 
