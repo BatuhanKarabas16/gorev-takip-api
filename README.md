@@ -130,8 +130,8 @@ Git iş akışı ve görev dağılımı: [docs/GIT-REHBERI.md](docs/GIT-REHBERI.
 
 ## Ekip
 
-| Üye | Sorumluluk |
-|---|---|
-| Üye 1 (ad soyad) | Veri katmanı: entity, repository, veritabanı ayarları, hata yönetimi |
-| Üye 2 (ad soyad) | API katmanı: service, controller, DTO, doğrulama, Swagger |
-| Birlikte | Testler, README, sunum |
+| Üye | GitHub | Sorumluluk |
+|---|---|---|
+| Batuhan Karabaş | [@BatuhanKarabas16](https://github.com/BatuhanKarabas16) | Veri katmanı: entity, repository, veritabanı ayarları, hata yönetimi, entegrasyon testleri |
+| Ataberk Ergin | [@ataberkergin](https://github.com/ataberkergin) | API katmanı: service, controller, DTO, doğrulama, Swagger, birim testleri |
+| Birlikte | | README, kod incelemeleri (pull request) |
