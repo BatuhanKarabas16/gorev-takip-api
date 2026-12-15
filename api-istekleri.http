@@ -1,0 +1,71 @@
+### Görev Takip API - örnek istekler
+### VS Code'da "REST Client" eklentisiyle her isteğin üstündeki "Send Request" yazısına tıklayarak gönderilir.
+### (IntelliJ IDEA'da da çalışır.) Önce uygulamayı başlatın: .\mvnw spring-boot:run
+
+@host = http://localhost:8080
+
+### 1) Tüm görevleri listele -> 200
+GET {{host}}/api/tasks
+
+### 2) Duruma ve önceliğe göre filtrele -> 200
+GET {{host}}/api/tasks?status=TODO&priority=HIGH
+
+### 3) Tek görevi getir -> 200
+GET {{host}}/api/tasks/1
+
+### 4) Yeni görev ekle -> 201 Created + Location başlığı
+POST {{host}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Rapor hazırla",
+  "description": "Dönem sonu raporunu yazıp hocaya gönder",
+  "priority": "HIGH",
+  "dueDate": "2026-12-31"
+}
+
+### 5) Görevi tamamen güncelle -> 200
+PUT {{host}}/api/tasks/1
+Content-Type: application/json
+
+{
+  "title": "Proje iskeletini kur",
+  "description": "Spring Boot projesini oluştur ve GitHub'a yükle",
+  "status": "IN_PROGRESS",
+  "priority": "MEDIUM",
+  "dueDate": "2026-12-20"
+}
+
+### 6) Sadece durumu değiştir -> 200
+PATCH {{host}}/api/tasks/1/status
+Content-Type: application/json
+
+{
+  "status": "DONE"
+}
+
+### 7) Görevi sil -> 204 No Content
+DELETE {{host}}/api/tasks/2
+
+
+### ----- Hata örnekleri -----
+
+### 8) Olmayan görev -> 404 Not Found
+GET {{host}}/api/tasks/999
+
+### 9) Başlık boş -> 400 Bad Request (fieldErrors ile)
+POST {{host}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": ""
+}
+
+### 10) Geçersiz durum değeri -> 400 Bad Request
+GET {{host}}/api/tasks?status=BITTI
+
+### 11) PATCH'te durum boş -> 400 Bad Request
+PATCH {{host}}/api/tasks/1/status
+Content-Type: application/json
+
+{}
