@@ -1,0 +1,21 @@
+# Maven derleme çıktısı
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# H2 veritabanı dosyaları
+data/
+
+# IDE dosyaları
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db
+
+# Loglar
+*.log
